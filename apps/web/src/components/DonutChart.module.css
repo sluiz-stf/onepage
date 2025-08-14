@@ -1,0 +1,3 @@
+.donutChartContainer {
+  @apply bg-white p-4 border rounded;
+}
