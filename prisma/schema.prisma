@@ -1,0 +1,55 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Client {
+  id         Int          @id @default(autoincrement())
+  key        String       @unique
+  name       String
+  ativo      Boolean      @default(true)
+  created_at DateTime     @default(now())
+  clientParams ClientParams?
+  issues     Issue[]
+}
+
+model ClientParams {
+  client_id               Int   @id
+  metas_json              Json
+  regras_json             Json
+  campos_mapeamento_json  Json
+  client                  Client @relation(fields: [client_id], references: [id])
+}
+
+model Issue {
+  id              Int      @id @default(autoincrement())
+  client_id       String
+  chave           String
+  tipo            String
+  resumo          String
+  responsavel     String
+  sprint          String
+  tempo_gasto_seg Int
+  tempo_gasto     Float
+  pf              Int
+  criado_em       DateTime @default(now())
+  labels          String[]
+  links           Json?
+  etapa           String?
+  retrabalho      Boolean  @default(false)
+  projeto         String?
+}
+
+model AggregatesCache {
+  client_id    String
+  periodo_hash String
+  filtros_json Json
+  kpis_json    Json
+  charts_json  Json
+  created_at   DateTime @default(now())
+  @@id([client_id, periodo_hash])
+}
