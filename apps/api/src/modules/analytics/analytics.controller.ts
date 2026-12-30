@@ -1,4 +1,11 @@
-import { Controller, Get, Query, Req, HttpException, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Query,
+  Req,
+  HttpException,
+  HttpStatus,
+} from '@nestjs/common';
 import { CalculateKpisUseCase } from '../../application/use-cases/calculate-kpis.usecase';
 import { Request } from 'express';
 
@@ -10,9 +17,12 @@ export class AnalyticsController {
   async getKpis(@Req() req: Request, @Query() query: any) {
     const clientKey = req.headers['x-client-key'] as string;
     if (!clientKey) {
-      throw new HttpException('X-Client-Key header is required', HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'X-Client-Key header is required',
+        HttpStatus.BAD_REQUEST,
+      );
     }
-    
+
     const kpis = await this.calculateKpisUseCase.execute(clientKey, query);
     return kpis;
   }

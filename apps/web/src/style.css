@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6f8;
+  color: #162e40;
+  font:
+    14px/1.45 'Segoe UI',
+    Arial,
+    sans-serif;
+}
+header {
+  background: #102f40;
+  color: white;
+}
+main,
+nav {
+  width: min(1320px, 94%);
+  margin: auto;
+}
+nav,
+.title,
+aside,
+.flex,
+.filter,
+.ratio,
+.ring {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+nav {
+  height: 68px;
+}
+nav strong {
+  font-size: 22px;
+}
+nav i {
+  font-style: normal;
+  color: #56d4bf;
+}
+nav span {
+  border-left: 1px solid #47606a;
+  padding-left: 18px;
+  color: #baccd5;
+}
+nav small {
+  margin-left: auto;
+  color: #85ded3;
+}
+main {
+  padding: 30px 0;
+}
+.title,
+.justify-between,
+.ratio {
+  justify-content: space-between;
+}
+small {
+  font-weight: 650;
+  letter-spacing: 1px;
+  color: #087064;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 2px 0;
+}
+h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+details {
+  color: #506c7b;
+  margin: 6px 0 20px;
+}
+summary {
+  cursor: pointer;
+}
+a,
+button {
+  color: #116c66;
+  font: inherit;
+  font-weight: 600;
+}
+button,
+.upload {
+  cursor: pointer;
+  border: 1px solid #cbdadd;
+  border-radius: 8px;
+  background: white;
+  padding: 9px 15px;
+  white-space: nowrap;
+}
+button:hover {
+  background: #edfafa;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.upload {
+  background: #08766d;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.upload:focus-within {
+  outline: 3px solid orange;
+}
+.panel,
+.filter,
+.metrics > div,
+.charts > * {
+  background: white;
+  border: 1px solid #dde5ea;
+  border-radius: 13px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 2px 4px #20385004;
+}
+.filter {
+  align-items: end;
+}
+.filter > div,
+.filter .flex > div {
+  flex: 1;
+  min-width: 0;
+}
+.filter label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #496372;
+}
+.filter input,
+.filter select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  height: 40px;
+  padding: 7px;
+  border: 1px solid #cad7df;
+  border-radius: 7px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+.metrics,
+.charts {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  grid-template-columns: repeat(4, 1fr);
+}
+.charts {
+  grid-template-columns: 1fr 1.15fr 1fr;
+}
+.metrics .flex {
+  color: #506c7b;
+}
+.metrics span[title] {
+  border: 1px solid #cbdadd;
+  border-radius: 50%;
+  font-size: 11px;
+  width: 17px;
+  text-align: center;
+  cursor: help;
+}
+.metrics .font-bold {
+  font-size: 30px;
+  font-weight: 650;
+  margin-top: 6px;
+}
+.metrics > div:first-child {
+  background: #0e665f;
+  color: white;
+}
+.metrics > div:first-child .flex {
+  color: #defffa;
+}
+.metrics > div:last-child .font-bold {
+  color: #a85915;
+}
+.h-4 {
+  height: 7px;
+  border-radius: 8px;
+}
+.bg-gray-200 {
+  background: #edf2f5;
+  margin: 5px 0 12px;
+}
+.bg-blue-500 {
+  background: #168477;
+}
+.ring {
+  justify-content: center;
+  gap: 6%;
+}
+.ring svg {
+  width: 40%;
+  max-width: 155px;
+}
+.ring p {
+  font-size: 13px;
+}
+.ratio {
+  border-top: 1px solid #edf2f5;
+  padding: 10px 0;
+}
+.ratio strong {
+  color: #09685f;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #edf2f5;
+}
+th {
+  background: #f4f7f9;
+  color: #47606a;
+}
+td:first-child {
+  font-weight: 600;
+  color: #10695d;
+}
+table + .flex {
+  margin-top: 18px;
+}
+.charts,
+.panel {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .filter .flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ring {
+    justify-content: start;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 650px) {
+  nav span {
+    display: none;
+  }
+  .title,
+  .filter {
+    display: block;
+  }
+  aside,
+  .filter button {
+    margin-top: 12px;
+  }
+  details {
+    margin-top: 16px;
+  }
+  .metrics,
+  .charts {
+    gap: 8px;
+  }
+  .metrics > div,
+  .panel {
+    padding: 12px;
+  }
+  .metrics .font-bold {
+    font-size: 24px;
+  }
+  .metrics .flex {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .filter .flex {
+    gap: 10px;
+  }
+  .ring {
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 27px;
+  }
+}

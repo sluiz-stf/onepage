@@ -1,43 +1,55 @@
 import React from 'react';
-import styles from './DonutChart.module.css';
-
-interface DonutChartProps {
+const colors = ['#147e73', '#e5a13b', '#5380ca', '#a18ac9', '#9aaeb6'];
+export default function DonutChart({
+  data,
+}: {
   data: { etapa: string; horas: number }[];
-}
-
-const DonutChart: React.FC<DonutChartProps> = ({ data }) => {
-  const totalHoras = data.reduce((acc, curr) => acc + curr.horas, 0);
-
+}) {
+  const total = data.reduce((s, x) => s + x.horas, 0);
+  let offset = 0;
   return (
-    <div className={styles.donutChartContainer}>
-      <h3 className="text-lg font-semibold">Distribuição de Horas por Etapa</h3>
-      <div className="mt-4 flex justify-center items-center">
-        <div className="relative w-48 h-48">
-          <svg viewBox="0 0 36 36" className="w-full h-full">
-            <circle cx="18" cy="18" r="15.9155" fill="transparent" stroke="#eee" strokeWidth="3"></circle>
-            {data.map((item, index) => {
-              const percentual = totalHoras ? (item.horas / totalHoras) * 100 : 0;
-              // Cores de exemplo para as etapas
-              const cores = ['#f00', '#0f0', '#00f', '#ff0', '#0ff'];
-              return (
-                <circle
-                  key={index}
-                  cx="18"
-                  cy="18"
-                  r="15.9155"
-                  fill="transparent"
-                  stroke={cores[index % cores.length]}
-                  strokeWidth="3"
-                  strokeDasharray={`${percentual} ${100 - percentual}`}
-                  strokeDashoffset={index * 10}
-                />
-              );
-            })}
-          </svg>
+    <article>
+      <h3>Distribuição de Horas por Etapa</h3>
+      <div className="ring">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle
+            cx="20"
+            cy="20"
+            r="16"
+            fill="none"
+            stroke="#eee"
+            strokeWidth="5"
+          />
+          {data.map(({ etapa, horas }, i) => {
+            const percent = total ? (horas / total) * 100 : 0;
+            const start = offset;
+            offset += percent;
+            return (
+              <circle
+                key={etapa}
+                cx="20"
+                cy="20"
+                r="16"
+                pathLength="100"
+                fill="none"
+                stroke={colors[i % 5]}
+                strokeWidth="5"
+                strokeDasharray={percent + ' ' + (100 - percent)}
+                strokeDashoffset={-start}
+                transform="rotate(-90 20 20)"
+              />
+            );
+          })}
+        </svg>
+        <div>
+          {data.map(({ etapa, horas }, i) => (
+            <p key={etapa}>
+              <b style={{ color: colors[i % 5] }}>●</b> {etapa}{' '}
+              <strong>{total ? Math.round((100 * horas) / total) : 0}%</strong>
+            </p>
+          ))}
         </div>
       </div>
-    </div>
+    </article>
   );
-};
-
-export default DonutChart;
+}

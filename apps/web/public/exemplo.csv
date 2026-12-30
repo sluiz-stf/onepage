@@ -1,0 +1,13 @@
+Chave,Resumo,Projeto,Sprint,Etapa,Responsável,Tempo Gasto,Campo personalizado (Qtde PF/Horas),Tipo,Rótulos,Criado Em
+OP-01,Mapear fluxo de compra,Loja,Sprint 1,Análise,Equipe A,28800,3,Tarefa,,2026-01-10
+OP-02,Integrar catálogo,Loja,Sprint 1,Desenvolvimento,Equipe B,86400,8,Tarefa,,2026-01-11
+OP-03,Validar carrinho,Loja,Sprint 1,Testes,Equipe A,43200,4,Tarefa,,2026-01-12
+OP-04,Corrigir frete,Loja,Sprint 1,Desenvolvimento,Equipe B,14400,0,Defeito,,2026-01-12
+OP-05,Configurar publicação,Loja,Sprint 1,Entrega,Equipe C,14400,1,Tarefa,,2026-01-13
+OP-06,Desenhar navegação,Portal,Sprint 2,Análise,Equipe C,43200,4,Tarefa,,2026-01-14
+OP-07,Implementar busca,Portal,Sprint 2,Desenvolvimento,Equipe A,72000,6,Tarefa,,2026-01-15
+OP-08,Revisar acessibilidade,Portal,Sprint 2,Testes,Equipe C,28800,2,Tarefa,,2026-01-16
+OP-09,Revisar dependências,Portal,Sprint 2,Desenvolvimento,Equipe B,21600,0,Tarefa,Debito_Tecnico,2026-01-16
+OP-10,Automatizar entrega,Portal,Sprint 2,Entrega,Equipe B,21600,2,Tarefa,,2026-01-17
+OP-11,Testar navegação,Portal,Sprint 2,Testes,Equipe C,14400,2,Tarefa,,2026-01-17
+OP-12,Detalhar requisitos,Portal,Sprint 2,Análise,Equipe A,7200,2,Tarefa,,2026-01-17

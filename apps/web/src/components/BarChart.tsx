@@ -9,11 +9,13 @@ interface BarChartProps {
 const BarChart: React.FC<BarChartProps> = ({ data, metas }) => {
   return (
     <div className={styles.barChartContainer}>
-      <h3 className="text-lg font-semibold">Produtividade por Etapa</h3>
+      <h3 className="text-lg font-semibold">Horas por etapa</h3>
       <div className="mt-4">
         {data.map((item, index) => {
-          const metaItem = metas.find(m => m.etapa === item.etapa);
-          const percentual = metaItem ? Math.min(100, (item.horas / metaItem.meta) * 100) : 0;
+          const metaItem = metas.find((m) => m.etapa === item.etapa);
+          const percentual =
+            (100 * item.horas) /
+            (metaItem?.meta || Math.max(...data.map((d) => d.horas)) || 1);
           return (
             <div key={index} className="mb-2">
               <div className="flex justify-between">

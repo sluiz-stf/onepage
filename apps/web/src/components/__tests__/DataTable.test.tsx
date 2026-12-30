@@ -15,7 +15,7 @@ const generateData = () => {
     pf: 2,
     etapa: 'Testes',
     retrabalho: i % 2 === 0,
-    links: [`http://exemplo.com/${i + 1}`]
+    links: [`http://exemplo.com/${i + 1}`],
   }));
 };
 
@@ -35,7 +35,7 @@ describe('DataTable Component', () => {
     // Click on Próxima button
     const nextButton = screen.getByText(/próxima/i);
     fireEvent.click(nextButton);
-    
+
     // After clicking next, the table should show the remaining 1 data row plus header
     const updatedRows = screen.getAllByRole('row');
     expect(updatedRows.length).toBe(2);

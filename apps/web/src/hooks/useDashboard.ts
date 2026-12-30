@@ -1,23 +1,25 @@
-import { useState } from 'react';
-import { fetchDashboardAnalytics } from '../services/analytics';
-
+import { useState, useRef, useCallback } from 'react';
+import { fetchDashboardAnalytics, type Filters } from '../services/analytics';
 export const useDashboard = () => {
   const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
-
-  const fetchData = async (filters: any) => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const current = useRef(0);
+  const fetchData = useCallback(async (filters: Filters) => {
+    const id = ++current.current;
     setLoading(true);
     setError('');
     try {
-      const response = await fetchDashboardAnalytics(filters);
-      setData(response);
-    } catch (err: any) {
-      setError(err.message || 'Erro ao carregar os dados');
+      const next = await fetchDashboardAnalytics(filters);
+      if (id === current.current) setData(next);
+    } catch (e: any) {
+      if (id === current.current) {
+        setData(null);
+        setError(e.message || 'Erro ao carregar os dados');
+      }
     } finally {
-      setLoading(false);
+      if (id === current.current) setLoading(false);
     }
-  };
-
+  }, []);
   return { data, loading, error, fetchData };
 };

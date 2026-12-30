@@ -14,10 +14,10 @@ describe('IngestController', () => {
         {
           provide: IngestCsvUseCase,
           useValue: {
-            execute: jest.fn()
-          }
-        }
-      ]
+            execute: jest.fn(),
+          },
+        },
+      ],
     }).compile();
 
     controller = module.get<IngestController>(IngestController);
@@ -27,26 +27,32 @@ describe('IngestController', () => {
   it('should throw if x-client-key header is missing', async () => {
     const req: any = { headers: {} };
     const file = { buffer: Buffer.from('dummy') };
-    await expect(controller.ingestCsv(req, file)).rejects.toThrow(HttpException);
+    await expect(controller.ingestCsv(req, file)).rejects.toThrow(
+      HttpException,
+    );
   });
 
   it('should process CSV successfully', async () => {
-    const req: any = { headers: { 'x-client-key': 'PROCEMPA' } };
+    const req: any = { headers: { 'x-client-key': 'demo' } };
     const file = { buffer: Buffer.from('dummy') };
     (ingestCsvUseCase.execute as jest.Mock).mockResolvedValueOnce(undefined);
 
     const result = await controller.ingestCsv(req, file);
 
-    expect(ingestCsvUseCase.execute).toHaveBeenCalledWith(file.buffer, 'PROCEMPA');
+    expect(ingestCsvUseCase.execute).toHaveBeenCalledWith(file.buffer, 'demo');
     expect(result).toEqual({ message: 'CSV processed successfully' });
   });
 
   it('should throw error when useCase fails', async () => {
-    const req: any = { headers: { 'x-client-key': 'PROCEMPA' } };
+    const req: any = { headers: { 'x-client-key': 'demo' } };
     const file = { buffer: Buffer.from('dummy') };
     const errorMessage = 'Parsing error';
-    (ingestCsvUseCase.execute as jest.Mock).mockRejectedValueOnce(new Error(errorMessage));
+    (ingestCsvUseCase.execute as jest.Mock).mockRejectedValueOnce(
+      new Error(errorMessage),
+    );
 
-    await expect(controller.ingestCsv(req, file)).rejects.toThrow(HttpException);
+    await expect(controller.ingestCsv(req, file)).rejects.toThrow(
+      HttpException,
+    );
   });
 });

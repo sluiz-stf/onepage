@@ -4,7 +4,13 @@ import KpiCard from '../KpiCard';
 
 describe('KpiCard Component', () => {
   it('renders title, value and tooltip', () => {
-    render(<KpiCard titulo="Horas Totais" valor={100} tooltip="Soma total das horas." />);
+    render(
+      <KpiCard
+        titulo="Horas Totais"
+        valor={100}
+        tooltip="Soma total das horas."
+      />,
+    );
 
     expect(screen.getByText(/Horas Totais/i)).toBeInTheDocument();
     expect(screen.getByText('100')).toBeInTheDocument();

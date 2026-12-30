@@ -28,6 +28,8 @@ model ClientParams {
 model Issue {
   id              Int      @id @default(autoincrement())
   client_id       String
+  client Client @relation(fields: [client_id], references: [key])
+  @@unique([client_id, chave])
   chave           String
   tipo            String
   resumo          String

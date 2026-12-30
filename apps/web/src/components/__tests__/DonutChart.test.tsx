@@ -4,7 +4,7 @@ import DonutChart from '../DonutChart';
 
 const sampleData = [
   { etapa: 'Análise', horas: 40 },
-  { etapa: 'Desenvolvimento', horas: 60 }
+  { etapa: 'Desenvolvimento', horas: 60 },
 ];
 
 describe('DonutChart Component', () => {

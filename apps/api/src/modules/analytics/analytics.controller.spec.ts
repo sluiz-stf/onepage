@@ -13,13 +13,14 @@ describe('AnalyticsController', () => {
       providers: [
         {
           provide: CalculateKpisUseCase,
-          useValue: { execute: jest.fn() }
-        }
-      ]
+          useValue: { execute: jest.fn() },
+        },
+      ],
     }).compile();
 
     controller = module.get<AnalyticsController>(AnalyticsController);
-    calculateKpisUseCase = module.get<CalculateKpisUseCase>(CalculateKpisUseCase);
+    calculateKpisUseCase =
+      module.get<CalculateKpisUseCase>(CalculateKpisUseCase);
   });
 
   it('should throw if x-client-key header is missing', async () => {
@@ -28,14 +29,19 @@ describe('AnalyticsController', () => {
   });
 
   it('should return KPIs when header is provided', async () => {
-    const req: any = { headers: { 'x-client-key': 'PROCEMPA' } };
+    const req: any = { headers: { 'x-client-key': 'demo' } };
     const query = { someFilter: 'value' };
-    const kpisResult = { horasTotais: 100, pfTotais: 10, horasPorPf: 10, taxaRetrabalho: 5 };
+    const kpisResult = {
+      horasTotais: 100,
+      pfTotais: 10,
+      horasPorPf: 10,
+      taxaRetrabalho: 5,
+    };
     (calculateKpisUseCase.execute as jest.Mock).mockResolvedValue(kpisResult);
 
     const result = await controller.getKpis(req, query);
 
-    expect(calculateKpisUseCase.execute).toHaveBeenCalledWith('PROCEMPA', query);
+    expect(calculateKpisUseCase.execute).toHaveBeenCalledWith('demo', query);
     expect(result).toEqual(kpisResult);
   });
 });

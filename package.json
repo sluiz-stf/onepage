@@ -1,0 +1,53 @@
+{
+  "name": "onepage",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "npm run generate && tsc -p apps/api && tsc -p apps/web && vite build apps/web",
+    "start": "node dist/main.js",
+    "test": "jest --runInBand && vitest run --config vitest.config.mts",
+    "demo": "node scripts/demo.mjs",
+    "check": "node scripts/demo.mjs --check",
+    "check:browser": "node scripts/demo.mjs --check --browser"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@prisma/client": "6.19.2",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "csv-parse": "^7.0.2",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11",
+    "@types/node": "^24",
+    "@types/express": "^5",
+    "@types/multer": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/jest": "^29",
+    "prisma": "6.19.2",
+    "jest": "^29",
+    "ts-jest": "^29",
+    "typescript": "~5.9",
+    "vite": "^7",
+    "vitest": "^4",
+    "jsdom": "^27",
+    "@testing-library/react": "^16",
+    "@testing-library/jest-dom": "^6",
+    "@electric-sql/pglite": "^0.3.14",
+    "@electric-sql/pglite-socket": "^0.0.20",
+    "prettier": "^3",
+    "playwright-core": "^1.58"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "^8.0.0",
+      "effect": "^3.22.1"
+    }
+  }
+}

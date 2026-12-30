@@ -3,11 +3,11 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import FiltroDashboard from '../FiltroDashboard';
 
 const defaultFilters = {
-  cliente: 'PROCEMPA',
+  cliente: 'demo',
   periodo: '',
   projeto: '',
   sprint: '',
-  operacao: ''
+  operacao: '',
 };
 
 describe('FiltroDashboard Component', () => {
@@ -22,10 +22,17 @@ describe('FiltroDashboard Component', () => {
 
   it('calls onChange when an input value changes', () => {
     const handleChange = vi.fn();
-    render(<FiltroDashboard filters={defaultFilters} onChange={handleChange} />);
+    render(
+      <FiltroDashboard filters={defaultFilters} onChange={handleChange} />,
+    );
 
     const inputProjeto = screen.getByLabelText(/projeto/i);
-    fireEvent.change(inputProjeto, { target: { value: 'Projeto X', name: 'projeto' } });
-    expect(handleChange).toHaveBeenCalledWith({ ...defaultFilters, projeto: 'Projeto X' });
+    fireEvent.change(inputProjeto, {
+      target: { value: 'Projeto X', name: 'projeto' },
+    });
+    expect(handleChange).toHaveBeenCalledWith({
+      ...defaultFilters,
+      projeto: 'Projeto X',
+    });
   });
 });

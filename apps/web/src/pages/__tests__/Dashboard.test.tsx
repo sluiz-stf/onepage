@@ -26,9 +26,9 @@ const sampleData = {
       pf: 2,
       etapa: 'Testes',
       retrabalho: true,
-      links: ['http://exemplo.com']
-    }
-  ]
+      links: ['http://exemplo.com'],
+    },
+  ],
 };
 
 describe('Dashboard Page', () => {
@@ -41,7 +41,7 @@ describe('Dashboard Page', () => {
       data: null,
       loading: false,
       error: '',
-      fetchData: vi.fn()
+      fetchData: vi.fn(),
     });
 
     render(<Dashboard />);
@@ -54,7 +54,7 @@ describe('Dashboard Page', () => {
       data: null,
       loading: true,
       error: '',
-      fetchData: vi.fn()
+      fetchData: vi.fn(),
     });
 
     render(<Dashboard />);
@@ -67,7 +67,7 @@ describe('Dashboard Page', () => {
       data: null,
       loading: false,
       error: errorMessage,
-      fetchData: vi.fn()
+      fetchData: vi.fn(),
     });
 
     render(<Dashboard />);
@@ -80,7 +80,7 @@ describe('Dashboard Page', () => {
       data: sampleData,
       loading: false,
       error: '',
-      fetchData: fetchDataMock
+      fetchData: fetchDataMock,
     });
 
     render(<Dashboard />);
@@ -92,11 +92,13 @@ describe('Dashboard Page', () => {
     expect(screen.getByText(/Taxa de Retrabalho/i)).toBeInTheDocument();
 
     // Check that one of the charts is rendered by its heading
-    expect(screen.getByText(/Produtividade por Etapa/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Horas por etapa$/i)).toBeInTheDocument();
     expect(screen.getByText(/Produtividade x Adoção SAI/i)).toBeInTheDocument();
-    expect(screen.getByText(/Distribuição de Horas por Etapa/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Distribuição de Horas por Etapa/i),
+    ).toBeInTheDocument();
 
     // Check that DataTable renders header
-    expect(screen.getByText(/Chave/i)).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', {name: 'Chave'})).toBeInTheDocument();
   });
 });

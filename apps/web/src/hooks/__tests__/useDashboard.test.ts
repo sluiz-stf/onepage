@@ -1,10 +1,10 @@
-import { renderHook, act } from '@testing-library/react-hooks';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { useDashboard } from '../useDashboard';
 import { vi } from 'vitest';
 
 // Mock the analytics service
 vi.mock('../../services/analytics', () => ({
-  fetchDashboardAnalytics: vi.fn()
+  fetchDashboardAnalytics: vi.fn(),
 }));
 
 import { fetchDashboardAnalytics } from '../../services/analytics';
@@ -19,7 +19,7 @@ const sampleResponse = {
   horasPorPfEtapa: [{ etapa: 'Desenvolvimento', horasPorPf: 5 }],
   adocaoSai: [{ etapa: 'Desenvolvimento', adocaoSai: 85 }],
   distribuicaoHorasPorEtapa: [{ etapa: 'Desenvolvimento', horas: 120 }],
-  itensDetalhados: []
+  itensDetalhados: [],
 };
 
 describe('useDashboard Hook', () => {
@@ -33,16 +33,16 @@ describe('useDashboard Hook', () => {
   it('fetchData updates state on success', async () => {
     (fetchDashboardAnalytics as any).mockResolvedValue(sampleResponse);
 
-    const { result, waitForNextUpdate } = renderHook(() => useDashboard());
-    
+    const { result } = renderHook(() => useDashboard());
+
     act(() => {
-      result.current.fetchData({ cliente: 'PROCEMPA' });
+      result.current.fetchData({ cliente: 'demo' });
     });
 
     expect(result.current.loading).toBe(true);
 
     // Wait for state update
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.data).toEqual(sampleResponse);
     expect(result.current.error).toBe('');
@@ -51,17 +51,19 @@ describe('useDashboard Hook', () => {
 
   it('fetchData updates state on error', async () => {
     const errorMessage = 'Network Error';
-    (fetchDashboardAnalytics as any).mockRejectedValue({ message: errorMessage });
+    (fetchDashboardAnalytics as any).mockRejectedValue({
+      message: errorMessage,
+    });
 
-    const { result, waitForNextUpdate } = renderHook(() => useDashboard());
-    
+    const { result } = renderHook(() => useDashboard());
+
     act(() => {
-      result.current.fetchData({ cliente: 'PROCEMPA' });
+      result.current.fetchData({ cliente: 'demo' });
     });
 
     expect(result.current.loading).toBe(true);
 
-    await waitForNextUpdate();
+    await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.error).toBe(errorMessage);
     expect(result.current.data).toBeNull();

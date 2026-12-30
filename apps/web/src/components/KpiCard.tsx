@@ -12,7 +12,9 @@ const KpiCard: React.FC<KpiCardProps> = ({ titulo, valor, tooltip }) => {
     <div className={`${styles.card} shadow rounded p-4 bg-white`}>
       <div className="flex justify-between items-center">
         <span className="font-semibold">{titulo}</span>
-        <span className="text-xs text-gray-500" title={tooltip}>?</span>
+        <span className="text-xs text-gray-500" title={tooltip}>
+          ?
+        </span>
       </div>
       <div className="text-2xl font-bold mt-2">{valor}</div>
     </div>

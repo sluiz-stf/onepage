@@ -1,12 +1,17 @@
-import axios from 'axios';
-
-// Em uma aplicação real, a chave do cliente deve ser gerenciada com segurança
-const clientKey = 'SUA_CHAVE_DE_CLIENTE';
-
-export const fetchDashboardAnalytics = async (filters: any) => {
-  const response = await axios.get('/analytics/kpis', {
-    headers: { 'X-Client-Key': clientKey },
-    params: filters
+export type Filters = {
+  cliente: string;
+  projeto: string;
+  sprint: string;
+  operacao: string;
+  periodo: string;
+};
+export const fetchDashboardAnalytics = async ({
+  cliente,
+  ...params
+}: Filters) => {
+  const r = await fetch('/analytics/kpis?' + new URLSearchParams(params), {
+    headers: { 'X-Client-Key': cliente },
   });
-  return response.data;
+  if (!r.ok) throw new Error('Não foi possível consultar o painel.');
+  return r.json();
 };
